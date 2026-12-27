@@ -1,0 +1,12 @@
+.venv/
+.vscode/
+__pycache__/
+sim_build/
+results.xml
+*.vcd
+*.fst
+*.bit
+*.jou
+*.log
+*.str
+/fpga/build/
