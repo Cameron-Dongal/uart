@@ -4,9 +4,9 @@ module echo_demo (
     input wire rxd,
     
     output wire txd,
-    output logic [7:0] led_data,
-    output logic led_overflow,
-    output logic led_framing_error
+    output logic [7:0] led_data = 8'b0,
+    output logic led_overflow = 1'b0,
+    output logic led_framing_error = 1'b0
 );
 
 //instantiate uart

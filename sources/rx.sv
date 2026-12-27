@@ -5,9 +5,9 @@ module rx_fsm (
 
     input wire rxd,
 
-    output logic [7:0] rx_data,
-    output logic rx_valid,
-    output logic framing_error
+    output logic [7:0] rx_data = 8'b0,
+    output logic rx_valid = 1'b0,
+    output logic framing_error = 1'b0
 );
 
 typedef enum logic [1:0] {
@@ -17,10 +17,10 @@ typedef enum logic [1:0] {
     STOP
 } state_t;
 
-state_t state;
+state_t state = IDLE;
 
-logic rxd_sync1;
-logic rxd_sync2;
+logic rxd_sync1 = 1'b1;
+logic rxd_sync2 = 1'b1;
 always_ff @(posedge clk) begin
     if (reset) begin
         rxd_sync1 <= 1'b1;
@@ -32,11 +32,11 @@ always_ff @(posedge clk) begin
 end
 
 
-logic [3:0] tick_cnt;  //count oversample ticks starting from center of previous bit
-logic [2:0] bit_cnt;   // data bit index
-logic [7:0] shreg;     
-logic samp_13;
-logic samp_14;
+logic [3:0] tick_cnt = 4'b0;  //count oversample ticks starting from center of previous bit
+logic [2:0] bit_cnt = 3'b0;   // data bit index
+logic [7:0] shreg = 8'b0;
+logic samp_13 = 1'b0;
+logic samp_14 = 1'b0;
 
 
 wire maj_bit = (samp_13 & samp_14) | (samp_14 & rxd_sync2) | (samp_13 & rxd_sync2);

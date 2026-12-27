@@ -1,7 +1,7 @@
 module uart #(
     parameter int unsigned CLK_FREQ = 100_000_000,
     parameter int unsigned BAUD_RATE = 115_200,
-    parameter int unsigned FIFO_DEPTH = 16
+    parameter int unsigned FIFO_DEPTH = 256
 ) (
     input wire clk,
     input wire reset,
@@ -88,7 +88,7 @@ fifo #(
 ) tx_fifo_inst (
     .clk(clk),
     .reset(reset),
-    .wr_en(tx_valid),
+    .wr_en(tx_valid && tx_ready),
     .wr_data(tx_data),
     .rd_en(!tx_fifo_empty && tx_fsm_ready),
     .rd_data(tx_fifo_rd_data),

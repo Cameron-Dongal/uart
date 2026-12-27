@@ -8,7 +8,7 @@ module tx_fsm (
     output wire tx_ready,   //can accept a byte this cycle
 
    
-    output logic txd         // registered, idles high
+    output logic txd = 1'b1         // registered, idles high
 );
 
 typedef enum logic [1:0]{
@@ -18,12 +18,12 @@ typedef enum logic [1:0]{
     STOP
 } state_t;
 
-state_t state;
+state_t state = IDLE;
 
-logic [7:0] hold_data;
+logic [7:0] hold_data = 8'b0;
 logic hold_valid = 1'b0;
-logic [2:0] count;
-logic [7:0] shift_reg;
+logic [2:0] count = 3'b0;
+logic [7:0] shift_reg = 8'b0;
 
 assign tx_ready = ~hold_valid;
 

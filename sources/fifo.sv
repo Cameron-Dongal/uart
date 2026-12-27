@@ -13,15 +13,15 @@ module fifo #(
 
     output wire full,
     output wire empty,
-    output logic overflow
+    output logic overflow = 1'b0
 );
 
 localparam int unsigned PTR_W = $clog2(DEPTH);
 
 logic [WIDTH-1:0] mem [0:DEPTH-1];
-logic [PTR_W-1:0] wr_ptr;
-logic [PTR_W-1:0] rd_ptr;
-logic [PTR_W:0]   count;
+logic [PTR_W-1:0] wr_ptr = '0;
+logic [PTR_W-1:0] rd_ptr = '0;
+logic [PTR_W:0]   count = '0;
 
 assign full = (count == DEPTH[PTR_W:0]);
 assign empty = (count == '0);
